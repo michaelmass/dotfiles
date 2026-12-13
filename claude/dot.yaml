@@ -1,17 +1,11 @@
 windows:
-  installs: |
-    winget install Anthropic.ClaudeCode
-    claude plugin marketplace add kenryu42/cc-marketplace
-    claude plugin install safety-net@cc-marketplace
+  installs: winget install Anthropic.ClaudeCode
   links:
     commands: ~/.claude/commands
     settings.json: ~/.claude/settings.json
 
 linux|darwin:
-  installs: |
-    brew install --cask claude-code
-    claude plugin marketplace add kenryu42/cc-marketplace
-    claude plugin install safety-net@cc-marketplace
+  installs: brew install --cask claude-code
   links:
     commands: ~/.claude/commands
     settings.json: ~/.claude/settings.json
