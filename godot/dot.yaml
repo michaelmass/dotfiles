@@ -1,0 +1,5 @@
+windows:
+  installs: scoop install extras/godot
+
+linux|darwin:
+  installs: brew list godot &>/dev/null || brew install --cask godot

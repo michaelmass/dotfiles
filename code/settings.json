@@ -299,8 +299,10 @@
     "**/.forgejo/workflows/*.yml",
     "**/.forgejo/workflows/*.yaml"
   ],
+  "chat.titleBar.signIn.enabled": false,
   "chat.titleBar.openInAgentsWindow.enabled": false,
-  "editor.unicodeHighlight.ambiguousCharacters": true
+  "editor.unicodeHighlight.ambiguousCharacters": true,
+  "claudeCode.newLook": true
   // "workbench.statusBar.visible": false,
   // "workbench.editor.showTabs": "none",
   // "breadcrumbs.filePath": "off",
