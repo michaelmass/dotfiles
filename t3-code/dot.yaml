@@ -1,0 +1,5 @@
+windows:
+  installs: scoop install extras/t3code
+
+linux|darwin:
+  installs: brew list t3-code &>/dev/null || brew install --cask t3-code
