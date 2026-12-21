@@ -54,6 +54,12 @@ darwin:
       duti -s com.microsoft.VSCode .gif all
       duti -s com.microsoft.VSCode .svg all
       duti -s com.microsoft.VSCode .pdf all
+      duti -s com.microsoft.VSCode public.movie all
+      duti -s com.microsoft.VSCode public.mpeg-4 all
+      duti -s com.microsoft.VSCode com.apple.quicktime-movie all
+      duti -s com.microsoft.VSCode com.apple.m4v-video all
+      duti -s com.microsoft.VSCode org.webmproject.webm all
+      duti -s com.microsoft.VSCode public.avi all
 
 windows:
   installs: false
