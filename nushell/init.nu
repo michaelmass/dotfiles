@@ -480,8 +480,11 @@ def --env kns [
 }
 
 def gclean [] {
+  if ((gb) != "master") {
+    git fetch origin master:master
+  }
+
   gcm
-  gf
   gp
   grmb
 }
