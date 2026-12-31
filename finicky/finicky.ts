@@ -21,7 +21,6 @@ const workUrls = [
   "app.botpress.cloud",
   "app.botpress.dev",
   "app.floatfinancial.com",
-  "app.krisp.ai",
   "botpress-aws.awsapps.com",
   "botpress-rm.sentry.io",
   "botpress.bamboohr.com",
