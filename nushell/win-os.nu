@@ -1,3 +1,6 @@
+# Repos are in this folder, as org/repo
+$env.REPOS_DIR = ($nu.home-dir | path join "Documents/dev")
+
 $env.PNPM_HOME = $"($env.LOCALAPPDATA)/pnpm"
 
 $env.GOPATH = $"($env.HOME)/go"

@@ -1,3 +1,6 @@
+# Repos are in this folder, as org/repo
+$env.REPOS_DIR = ($nu.home-dir | path join "Documents/dev")
+
 $env.PNPM_HOME = $"($env.HOME)/Library/pnpm"
 $env.ANDROID_HOME = $"($env.HOME)/Library/Android/sdk"
 
@@ -43,5 +46,5 @@ def rcode [
   let name = if ($repo | str contains "/") { $repo } else { $"($org)/($repo)" }
   let folder = if ($new == "") { $name } else { $"worktrees/($name)/($new)" }
   let home = (ssh $host 'echo $HOME' | str trim)
-  ^/opt/homebrew/bin/code --remote $"ssh-remote+($host)" $"($home)/Documents/dev/($folder)"
+  ^/opt/homebrew/bin/code --remote $"ssh-remote+($host)" $"($home)/($folder)"
 }

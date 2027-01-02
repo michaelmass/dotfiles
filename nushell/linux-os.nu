@@ -1,3 +1,6 @@
+# Repos are in this folder, as org/repo
+$env.REPOS_DIR = $nu.home-dir
+
 $env.PNPM_HOME = $"($env.HOME)/.local/share/pnpm"
 $env.GOPATH = $"($env.HOME)/go"
 $env.EDITOR = "nano"

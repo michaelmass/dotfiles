@@ -175,7 +175,7 @@ def ghrepoparse [repo: string, org: string, folder: string] {
 
   let repoWithOwner = ([$parsed.org, $parsed.repo] | path join)
   let target = ([$folder, $repoWithOwner] | where ($it != "") | first)
-  let directory = ([$nu.home-dir "Documents/dev" $target] | path join)
+  let directory = ([$env.REPOS_DIR $target] | path join)
 
   { org: $parsed.org, repo: $parsed.repo, directory: $directory }
 }
@@ -375,10 +375,10 @@ def getprojectdir [
   }
 
   if ($repo == "test") {
-    return "~/Documents/dev/test"
+    return ([$env.REPOS_DIR "test"] | path join)
   }
 
-  return ([$nu.home-dir "Documents/dev" $org $repo] | path join)
+  return ([$env.REPOS_DIR $org $repo] | path join)
 }
 
 def ghprinfo [] {
@@ -640,7 +640,7 @@ def --env agent [
   let directory = if ($new == "") {
     $parsed.directory
   } else {
-    let worktree = ([$nu.home-dir "Documents/dev/worktrees" $parsed.org $parsed.repo $new] | path join)
+    let worktree = ([$env.REPOS_DIR "worktrees" $parsed.org $parsed.repo $new] | path join)
     if (not ($worktree | path exists)) {
       let known = (git -C $parsed.directory rev-parse --verify --quiet $"refs/heads/($new)" | complete | get exit_code) == 0
       if $known { git -C $parsed.directory worktree add $worktree $new } else { git -C $parsed.directory worktree add -b $new $worktree }
