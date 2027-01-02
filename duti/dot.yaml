@@ -1,4 +1,7 @@
 # See https://developer.apple.com/library/archive/documentation/General/Conceptual/DevPedia-CocoaCore/UniformTypeIdentifier.html
+linux:
+  installs: false
+
 darwin:
   installs:
     depends:

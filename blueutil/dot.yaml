@@ -1,5 +1,8 @@
 windows:
   installs: false
 
+linux:
+  installs: false
+
 darwin:
   installs: brew list blueutil &>/dev/null || brew install blueutil

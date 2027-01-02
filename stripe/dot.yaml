@@ -1,7 +1,10 @@
 windows:
   installs: false
 
-linux|darwin:
+linux:
+  installs: false
+
+darwin:
   installs:
     cmd: brew install stripe/stripe-cli/stripe
     depends:

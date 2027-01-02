@@ -1,4 +1,7 @@
-linux|darwin:
+linux:
+  installs: false
+
+darwin:
   installs: brew list android-studio &>/dev/null || brew install --cask android-studio
 
 windows:

@@ -1,5 +1,8 @@
 windows:
   installs: scoop install extras/blender
 
-linux|darwin:
+linux:
+  installs: false
+
+darwin:
   installs: brew list blender &>/dev/null || brew install --cask blender

@@ -11,3 +11,4 @@ linux|darwin:
       mise use --global pnpm@latest
     depends:
       - mise
+      - node

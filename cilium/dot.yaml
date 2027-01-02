@@ -1,2 +1,5 @@
-linux|darwin:
+linux:
+  installs: false
+
+darwin:
   installs: brew install cilium-cli

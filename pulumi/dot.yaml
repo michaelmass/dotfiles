@@ -1,5 +1,8 @@
 windows:
   installs: scoop install pulumi
 
-linux|darwin:
+linux:
+  installs: false
+
+darwin:
   installs: brew install pulumi

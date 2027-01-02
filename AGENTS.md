@@ -10,7 +10,8 @@ To add a new dotfile:
 2. Add `example-tool/dot.yaml`.
 3. Use the existing platform grouping style:
    - `windows:` for Windows setup.
-   - `linux|darwin:` for Linux and macOS setup.
+   - `linux|darwin:` when Linux and macOS share the same setup.
+   - Separate `linux:` and `darwin:` when they differ. Linux means a server for coding, so desktop apps, casks and macOS-only tools use `linux:` with `installs: false` and keep their `links` under `darwin:`.
 4. Add an `installs` entry:
    - Use a string for a single command.
    - Use `false` when there is nothing to install.

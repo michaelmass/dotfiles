@@ -1,7 +1,10 @@
 windows:
   installs: scoop install localsend
 
-linux|darwin:
+linux:
+  installs: false
+
+darwin:
   installs: |
     brew tap localsend/localsend
     brew install localsend

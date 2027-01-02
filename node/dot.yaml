@@ -3,5 +3,7 @@ windows:
     mise use -g node@24
 
 linux|darwin:
-  installs: |
-    mise use -g node@24
+  installs:
+    cmd: mise use -g node@24
+    depends:
+      - mise

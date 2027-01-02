@@ -1,5 +1,8 @@
 windows:
   installs: false
 
-linux|darwin:
+linux:
+  installs: false
+
+darwin:
   installs: brew list docker &>/dev/null || brew install --cask docker-desktop

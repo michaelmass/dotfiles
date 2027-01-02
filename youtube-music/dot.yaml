@@ -1,5 +1,8 @@
 windows:
   installs: scoop install extras/youtube-music
 
-linux|darwin:
+linux:
+  installs: false
+
+darwin:
   installs: brew list yt-music &>/dev/null || brew install --cask yt-music

@@ -2,6 +2,9 @@ windows:
   installs: |
     scoop install postgresql
 
-linux|darwin:
+linux:
+  installs: false
+
+darwin:
   installs: |
     brew install postgresql
