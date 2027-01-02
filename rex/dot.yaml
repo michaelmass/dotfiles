@@ -13,7 +13,6 @@ darwin:
       defaults write com.superlogical.rex Workspace.terminalImproveTextContrast -bool false
   links:
     init.lua: ~/.config/rex/init.lua
-    projects.json: ~/.config/rex/projects.json
     projects.lua: ~/.config/rex/projects.lua
     autostart.lua: ~/.config/rex/autostart.lua
     com.michaelmass.rex-autostart.plist: ~/Library/LaunchAgents/com.michaelmass.rex-autostart.plist

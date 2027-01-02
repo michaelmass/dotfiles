@@ -69,6 +69,7 @@
   },
   "tui": "fullscreen",
   "skipDangerousModePermissionPrompt": true,
+  "switchModelsOnFlag": false,
   "idleCompaction": false,
   "voiceEnabled": true,
   "model": "opus"

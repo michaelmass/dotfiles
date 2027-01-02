@@ -5,7 +5,7 @@ windows:
     settings.json: ~/.claude/settings.json
 
 linux|darwin:
-  installs: brew install --cask claude-code
+  installs: brew install --cask claude-code@latest
   links:
     commands: ~/.claude/commands
     settings.json: ~/.claude/settings.json
