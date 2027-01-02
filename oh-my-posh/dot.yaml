@@ -4,7 +4,13 @@ windows:
     config.omp.json: ~/.omp.config.json
     oh-my-posh.nu: ~/AppData/Roaming/nushell/vendor/autoload/oh-my-posh.nu
 
-linux|darwin:
+linux:
+  installs: brew install jandedobbeleer/oh-my-posh/oh-my-posh
+  links:
+    config.omp.json: ~/.omp.config.json
+    oh-my-posh.nu: ~/.local/share/nushell/vendor/autoload/oh-my-posh.nu
+
+darwin:
   installs: brew install jandedobbeleer/oh-my-posh/oh-my-posh
   links:
     config.omp.json: ~/.omp.config.json

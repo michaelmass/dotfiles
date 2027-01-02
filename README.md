@@ -15,6 +15,12 @@ Linux / MacOS
 Also, for setting configuration see:
 [Set up a Mac in 2024](https://www.youtube.com/watch?v=GK7zLYAXdDs)
 
+Linux server, without the desktop apps
+
+```bash
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/michaelmass/dotfiles/master/install-linux.sh)"
+```
+
 Windows
 
 ```powershell

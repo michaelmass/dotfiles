@@ -1,7 +1,15 @@
 windows:
   installs: false
 
-linux|darwin:
+linux:
+  installs: false
+  links:
+    linux.sh:
+      - ~/.bash_profile
+      - ~/.bashrc
+      - ~/.zshrc
+
+darwin:
   installs: false
   links:
     .bash_profile: ~/.bash_profile

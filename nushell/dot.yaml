@@ -10,7 +10,17 @@ windows:
     config.nu: ~/AppData/Roaming/nushell/config.nu
     env.nu: ~/AppData/Roaming/nushell/env.nu
 
-linux|darwin:
+linux:
+  installs: brew install nushell
+  links:
+    init.nu: ~/init.nu
+    linux-os.nu: ~/os.nu
+    zoxide.nu: ~/.zoxide.nu
+    mise.nu: ~/.mise.nu
+    config.nu: ~/.config/nushell/config.nu
+    env.nu: ~/.config/nushell/env.nu
+
+darwin:
   installs: brew install nushell
   links:
     init.nu: ~/init.nu
