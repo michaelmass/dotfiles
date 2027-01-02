@@ -17,4 +17,5 @@ git pull -q --ff-only
 rotz link -f "${DOTS[@]}"
 # shellcheck disable=SC1090
 source ~/.bashrc
+rotz install mise node   # the npm tools below need Node
 rotz install "${DOTS[@]}"
