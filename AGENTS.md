@@ -6,8 +6,8 @@ This repository is managed by `rotz`. Each tool or app gets its own top-level di
 
 To add a new dotfile:
 
-1. Create a top-level directory named after the command/app, for example `herdr/`.
-2. Add `herdr/dot.yaml`.
+1. Create a top-level directory named after the command/app, for example `example-tool/`.
+2. Add `example-tool/dot.yaml`.
 3. Use the existing platform grouping style:
    - `windows:` for Windows setup.
    - `linux|darwin:` for Linux and macOS setup.
