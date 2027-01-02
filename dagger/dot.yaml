@@ -1,5 +1,8 @@
 windows:
   installs: scoop install dagger
 
-linux|darwin:
+linux:
+  installs: false
+
+darwin:
   installs: brew install dagger/tap/dagger

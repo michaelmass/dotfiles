@@ -1,5 +1,8 @@
 windows:
   installs: scoop install obs-studio
 
-linux|darwin:
+linux:
+  installs: false
+
+darwin:
   installs: brew list obs &>/dev/null || brew install --cask obs

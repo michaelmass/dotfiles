@@ -1,6 +1,9 @@
 windows:
   installs: false
 
+linux:
+  installs: false
+
 darwin:
   installs:
     depends:

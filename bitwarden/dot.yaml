@@ -1,5 +1,8 @@
 windows:
   installs: scoop install main/bitwarden-cli
 
-linux|darwin:
+linux:
+  installs: false
+
+darwin:
   installs: brew install bitwarden-cli

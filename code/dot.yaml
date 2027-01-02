@@ -1,7 +1,10 @@
 windows:
   installs: scoop install vscode
 
-linux|darwin:
+linux:
+  installs: false
+
+darwin:
   installs: brew list visual-studio-code &>/dev/null || brew install --cask visual-studio-code
   links:
     settings.json: '~/Library/Application Support/Code/User/settings.json'

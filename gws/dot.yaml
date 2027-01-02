@@ -1,7 +1,10 @@
 windows:
   installs: false
 
-linux|darwin:
+linux:
+  installs: false
+
+darwin:
   installs:
     cmd: pnpm install -g @googleworkspace/cli
     depends:

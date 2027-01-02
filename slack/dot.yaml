@@ -1,5 +1,8 @@
 windows:
   installs: scoop install extras/slack
 
-linux|darwin:
+linux:
+  installs: false
+
+darwin:
   installs: brew list slack &>/dev/null || brew install --cask slack

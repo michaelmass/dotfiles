@@ -2,5 +2,8 @@ windows:
   installs: |
     scoop install extras/notion
 
-linux|darwin:
+linux:
+  installs: false
+
+darwin:
   installs: brew list notion &>/dev/null || brew install --cask notion

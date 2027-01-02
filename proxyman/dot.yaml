@@ -1,5 +1,8 @@
 windows:
   installs: false
 
-linux|darwin:
+linux:
+  installs: false
+
+darwin:
   installs: brew list proxyman &>/dev/null || brew install --cask proxyman

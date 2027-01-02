@@ -1,5 +1,8 @@
 windows:
   installs: scoop install extras/discord
 
-linux|darwin:
+linux:
+  installs: false
+
+darwin:
   installs: brew list discord &>/dev/null || brew install --cask discord

@@ -4,7 +4,10 @@ windows:
     depends:
       - pnpm
 
-linux|darwin:
+linux:
+  installs: false
+
+darwin:
   installs:
     cmd: pnpm i -g esbuild
     depends:

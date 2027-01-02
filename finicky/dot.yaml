@@ -1,4 +1,7 @@
-linux|darwin:
+linux:
+  installs: false
+
+darwin:
   installs: |
     brew install --cask finicky
   links:

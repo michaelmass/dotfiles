@@ -2,7 +2,10 @@ windows:
   installs: |
     scoop install rustup
 
-linux|darwin:
+linux:
+  installs: false
+
+darwin:
   installs: |
     brew install rustup-init
     brew install rust

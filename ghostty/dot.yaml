@@ -1,7 +1,10 @@
 windows:
   installs: false
 
-linux|darwin:
+linux:
+  installs: false
+
+darwin:
   installs: brew install --cask ghostty
   links:
     config: ~/.config/ghostty/config

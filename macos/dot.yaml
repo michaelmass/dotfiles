@@ -1,3 +1,6 @@
+linux:
+  installs: false
+
 darwin:
   installs: |
     # Disable the sound effects on power connect
