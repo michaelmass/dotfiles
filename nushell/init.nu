@@ -137,7 +137,13 @@ def gbl [] {
 }
 
 def grmb [] {
-	git branch | lines | where ($it != "* master" and $it != "* main") | each {|br| git branch -D ($br | str trim) } | str trim
+  # skip branches checked out in a worktree: git refuses to delete them
+  git for-each-ref refs/heads --format "%(refname:short)|%(worktreepath)"
+  | lines
+  | split column "|" name worktree
+  | where name not-in ["master" "main"] and worktree == ""
+  | each {|br| git branch -D $br.name }
+  | str trim
   git remote prune origin
 }
 
