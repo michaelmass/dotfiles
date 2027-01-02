@@ -22,7 +22,7 @@ if ($docker_socket | path exists) { $env.DOCKER_HOST = $"unix://($docker_socket)
 # Copies to the clipboard of the computer whose terminal shows this, also over SSH
 def copy [] {
   let text = ($in | into string | encode base64)
-  print --no-newline $"(char esc)]52;c;($text)(char bel)"
+  print --no-newline $"(char --unicode 1b)]52;c;($text)(char --unicode 7)"
 }
 
 # In VS Code's own terminal this is VS Code. Elsewhere there is no window to open here
