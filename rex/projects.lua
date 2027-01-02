@@ -4,10 +4,15 @@ local M = {}
 local home = os.getenv("HOME")
 local path = home .. "/.config/rex/projects.json"
 
--- Loads projects.json, which maps session names to { root, open }
+-- Loads projects.json, which maps session names to { root, open }. It is kept out of
+-- the repo so project names stay private, see projects.example.json for the format
 function M.load()
   local file, err = io.open(path, "r")
-  if not file then error(err, 0) end
+  if not file then
+    -- No projects on this machine. Rex's io.open doesn't return an error code
+    if tostring(err):find("no such file", 1, true) then return {} end
+    error(err, 0)
+  end
   local content = file:read("*a")
   file:close()
 

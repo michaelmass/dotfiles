@@ -1,0 +1,4 @@
+{
+  "my-project": { "root": "~/code/my-project", "open": true },
+  "backend": { "root": "~/code/backend" }
+}

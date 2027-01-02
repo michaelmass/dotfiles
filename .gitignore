@@ -5,3 +5,4 @@ extension_tiltfile
 node_modules
 dist
 .ghf.type.ts
+rex/projects.json
