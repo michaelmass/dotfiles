@@ -1,0 +1,18 @@
+windows:
+  installs: false
+
+darwin:
+  installs:
+    depends:
+      - nerd-font
+    cmd: |
+      brew list --cask rex-app &>/dev/null || brew install --cask rex-app
+      # Rex's init.lua can't set app settings yet, so write the preferences directly
+      defaults write com.superlogical.rex Workspace.terminalFontName -string "FiraCode Nerd Font"
+      # Keep the prompt colors as is instead of turning low-contrast text black
+      defaults write com.superlogical.rex Workspace.terminalImproveTextContrast -bool false
+  links:
+    init.lua: ~/.config/rex/init.lua
+    projects.lua: ~/.config/rex/projects.lua
+    autostart.lua: ~/.config/rex/autostart.lua
+    com.michaelmass.rex-autostart.plist: ~/Library/LaunchAgents/com.michaelmass.rex-autostart.plist

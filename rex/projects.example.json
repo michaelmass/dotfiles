@@ -1,0 +1,4 @@
+{
+  "my-project": { "open": true },
+  "outside-dev-folder": { "root": "~/code/outside-dev-folder" }
+}
