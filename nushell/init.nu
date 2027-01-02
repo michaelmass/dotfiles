@@ -175,7 +175,7 @@ def ghrepoparse [repo: string, org: string, folder: string] {
 
   let repoWithOwner = ([$parsed.org, $parsed.repo] | path join)
   let target = ([$folder, $repoWithOwner] | where ($it != "") | first)
-  let directory = ([$nu.home-dir "Documents/dev" $target] | path join)
+  let directory = ([$env.REPOS_DIR $target] | path join)
 
   { org: $parsed.org, repo: $parsed.repo, directory: $directory }
 }
@@ -280,9 +280,6 @@ alias gsd = git stash drop
 alias gsp = git stash pop
 alias glogjson = git log --pretty=format:'{"commit": "%H", "author": "%an <%ae>", "date": "%ad", "message": "%f"},' --date=iso
 
-alias copy = pbcopy
-alias paste = pbpaste
-
 alias ghprv = gh pr view --web
 alias ghv = gh repo view --web
 
@@ -378,10 +375,10 @@ def getprojectdir [
   }
 
   if ($repo == "test") {
-    return "~/Documents/dev/test"
+    return ([$env.REPOS_DIR "test"] | path join)
   }
 
-  return ([$nu.home-dir "Documents/dev" $org $repo] | path join)
+  return ([$env.REPOS_DIR $org $repo] | path join)
 }
 
 def ghprinfo [] {
@@ -628,8 +625,40 @@ alias ghfa = deno run -A jsr:@michaelmass/ghf/cli apply
 
 alias qr = qrrs
 
-alias yaak = ^open -a "/Applications/Yaak.app"
-alias yak = yaak
+# Opens a coding agent in a repo. Several agents can share the repo's folder; --new gives one its own worktree and branch.
+# Example: agent volt claude; agent volt codex --new fix-login
+def --env agent [
+  repo: string # repo or org/repo
+  tool: string = "claude" # claude, codex, opencode...
+  --new (-n): string = "" # name of a worktree: made if needed, from the commit the repo's folder is on
+  --org (-o): string = "michaelmass"
+] {
+  let parsed = (ghrepoparse $repo $org "")
+  mkerr $"($parsed.directory) does not exist. Clone it first: ghrepoclone ($parsed.org)/($parsed.repo)" -c (not ($parsed.directory | path exists))
+  mkerr $"($tool) is not installed" -c (which $tool | is-empty)
+
+  let directory = if ($new == "") {
+    $parsed.directory
+  } else {
+    let worktree = ([$env.REPOS_DIR "worktrees" $parsed.org $parsed.repo $new] | path join)
+    if (not ($worktree | path exists)) {
+      let known = (git -C $parsed.directory rev-parse --verify --quiet $"refs/heads/($new)" | complete | get exit_code) == 0
+      if $known { git -C $parsed.directory worktree add $worktree $new } else { git -C $parsed.directory worktree add -b $new $worktree }
+    }
+    $worktree
+  }
+
+  cd $directory
+  ^$tool
+}
+
+# The agents' worktrees of a repo. Remove one with: git worktree remove FOLDER
+def agents [
+  repo: string
+  --org (-o): string = "michaelmass"
+] {
+  git -C (ghrepoparse $repo $org "" | get directory) worktree list
+}
 
 alias cc = claude --dangerously-skip-permissions
 alias oc = opencode

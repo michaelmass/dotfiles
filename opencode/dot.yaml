@@ -6,7 +6,12 @@ windows:
   links:
     opencode.json: ~/.config/opencode/opencode.json
 
-linux|darwin:
+linux:
+  installs: brew install opencode
+  links:
+    opencode.json: ~/.config/opencode/opencode.json
+
+darwin:
   installs:
     cmd: pnpm i -g opencode-ai
     depends:
