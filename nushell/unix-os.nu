@@ -41,7 +41,7 @@ def rcode [
   repo: string # repo or org/repo
   --new (-n): string = "" # a worktree made with `agent --new`
   --org (-o): string = "michaelmass"
-  --host: string = "dev" # a Host alias in ~/.ssh/config
+  --host: string = "dev"
 ] {
   let name = if ($repo | str contains "/") { $repo } else { $"($org)/($repo)" }
   let folder = if ($new == "") { $name } else { $"worktrees/($name)/($new)" }
