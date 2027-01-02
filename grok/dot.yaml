@@ -1,0 +1,8 @@
+windows:
+  installs:
+    cmd: pnpm add -g @xai-official/grok --config.node-linker=hoisted
+    depends:
+      - pnpm
+
+linux|darwin:
+  installs: brew install --cask grok-build
